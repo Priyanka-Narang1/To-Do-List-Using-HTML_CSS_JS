@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notebook To-Do List</title>
+<style>
+  body {
+    font-family: "Comic Sans MS", cursive;
+    background: #f8f4e5;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .notebook {
+    width: 400px;
+    height: 600px; /* elongated like notebook */
+    background: #fffdf5;
+    border: 3px solid #c2a878;
+    border-radius: 15px;
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.2);
+    padding: 20px;
+    position: relative;
+    overflow-y: auto;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #fffdf5,
+      #fffdf5 28px,
+      #e6dfc8 29px
+    ); /* ruled lines */
+  }
+
+
+  h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 22px;
+  }
+
+  .input-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    position: sticky;
+    top: 0;
+    background: #fffdf5;
+    padding: 5px 0;
+  }
+
+  input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #c2a878;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  button.add-btn {
+    margin-left: 8px;
+    background: #ffb6c1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+
+  button.add-btn:hover {
+    background: #ff8ca0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #c2a878;
+  }
+
+  li span {
+    flex: 1;
+  }
+
+  .edit, .delete {
+    font-size: 12px;
+    padding: 2px 6px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .edit {
+    background: #add8e6;
+  }
+
+  .delete {
+    background: #f08080;
+    margin-left: 5px;
+  }
+
+  .done {
+    text-decoration: line-through;
+    color: gray;
+  }
+</style>
+</head>
+<body>
+<div class="notebook">
+  <h2>📒 To-Do list</h2>
+  <div class="input-row">
+    <input id="taskInput" type="text" placeholder="Write a task...">
+    <button class="add-btn" onclick="addTask()">Add</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+let tasks = [];
+
+function renderTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+  tasks.forEach((task, index) => {
+    let li = document.createElement("li");
+    li.innerHTML = `
+      <span class="${task.done ? 'done' : ''}" onclick="toggleDone(${index})">${task.text}</span>
+      <span>
+        <button class="edit" onclick="editTask(${index})">✏</button>
+        <button class="delete" onclick="deleteTask(${index})">❌</button>
+      </span>`;
+    list.appendChild(li);
+  });
+}
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  if (input.value.trim() !== "") {
+    tasks.push({ text: input.value, done: false });
+    input.value = "";
+    renderTasks();
+  }
+}
+
+function editTask(index) {
+  let newTask = prompt("Edit task:", tasks[index].text);
+  if (newTask !== null && newTask.trim() !== "") {
+    tasks[index].text = newTask;
+    renderTasks();
+  }
+}
+
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  renderTasks();
+}
+
+function toggleDone(index) {
+  tasks[index].done = !tasks[index].done;
+  renderTasks();
+}
+</script>
+</body>
+</html>
